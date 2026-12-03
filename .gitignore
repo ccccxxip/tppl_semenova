@@ -6,3 +6,10 @@ venv
 tokenizer/__pycache__
 tokenizer/tests/__pycache__
 tokenizer/.coverage
+tests/__pycache__
+pascal/interpreter/__pycache__
+pascal/.pytest_cache
+pascal/__pycache__
+pascal/tests/__pycache__
+pascal/LOGIC.md
+.DS_Store
