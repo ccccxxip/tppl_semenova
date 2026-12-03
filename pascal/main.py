@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     filepath = args[0]
     # читаем файл с исходным кодом
     try:
-        with open(filepath, "r", encoding="utf-8") as fh:
+        with open(filepath, "r", encoding="utf-8-sig") as fh:
             source = fh.read()
     except (OSError, UnicodeDecodeError) as exc:
         print(f"{filepath}: {exc}", file=sys.stderr)

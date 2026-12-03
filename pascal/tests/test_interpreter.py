@@ -122,8 +122,8 @@ def test_example_7_undefined_variable():
 
 
 def test_example_8_division_by_zero():
-    # деление на 0 — ошибка runtime с позицией нуля
-    src = "BEGIN\n  x := 1 / 0\nEND."
+    # деление на 0 — ошибка runtime с позицией оператора '/'
+    src = "BEGIN\n    x := 1 / 0\nEND."
     with pytest.raises(PascalError) as exc_info:
         run_source(src)
     err = exc_info.value
@@ -157,12 +157,23 @@ def test_cli_success_sorted_json(tmp_path, capsys):
 def test_cli_runtime_error_format(tmp_path, capsys):
     # проверка формата ошибки runtime в stderr и кода возврата 1
     prog = tmp_path / "input.txt"
-    prog.write_text("BEGIN\n  x := 1 / 0\nEND.", encoding="utf-8")
+    prog.write_text("BEGIN\n    x := 1 / 0\nEND.", encoding="utf-8")
     code = main([str(prog)])
     captured = capsys.readouterr()
     assert code == 1
     assert captured.out == ""
     assert captured.err.strip() == f"{prog}:2:12: runtime: division by zero"
+
+
+def test_cli_utf8_bom(tmp_path, capsys):
+    # файл в UTF-8 с BOM в начале корректно читается и выполняется
+    prog = tmp_path / "bom.pas"
+    prog.write_bytes("\ufeffBEGIN x := 1 END.".encode("utf-8"))
+    code = main([str(prog)])
+    captured = capsys.readouterr()
+    assert code == 0
+    assert captured.err == ""
+    assert captured.out == '{"x": 1}\n'
 
 
 def test_cli_syntax_error_format(tmp_path, capsys):

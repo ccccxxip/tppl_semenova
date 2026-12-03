@@ -81,18 +81,18 @@ class Parser:
         # сложение и вычитание (считаются после * и /)
         node = self.term()
         while self.current.type_ == TokenType.OPERATOR and self.current.value in ("+", "-"):
-            op = self.current.value
+            op_tok = self.current
             self.advance()
-            node = BinOp(node.line, node.col, node, op, self.term())
+            node = BinOp(op_tok.line, op_tok.col, node, op_tok.value, self.term())
         return node
 
     def term(self) -> Node:
         # умножение и деление (считаются после скобок и унарных знаков)
         node = self.factor()
         while self.current.type_ == TokenType.OPERATOR and self.current.value in ("*", "/"):
-            op = self.current.value
+            op_tok = self.current
             self.advance()
-            node = BinOp(node.line, node.col, node, op, self.factor())
+            node = BinOp(op_tok.line, op_tok.col, node, op_tok.value, self.factor())
         return node
 
     def factor(self) -> Node:

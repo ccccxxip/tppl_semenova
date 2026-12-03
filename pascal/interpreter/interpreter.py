@@ -67,6 +67,6 @@ class Interpreter:
                 return left * right
             # деление '/' вещественное; перед делением проверяем ноль
             if right == 0:
-                raise PascalError("runtime", node.right.line, node.right.col, "division by zero")
+                raise PascalError("runtime", node.line, node.col, "division by zero")
             return left / right
         raise ValueError(f"unknown node: {node}")  # pragma: no cover
