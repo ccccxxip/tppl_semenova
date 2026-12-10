@@ -1,1 +1,1 @@
-BEGIN x := y + 1 END.
+﻿BEGIN x := 42 END.

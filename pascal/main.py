@@ -1,5 +1,3 @@
-"""точка входа CLI для интерпретатора Pascal"""
-
 import json
 import sys
 

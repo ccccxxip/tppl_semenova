@@ -61,10 +61,10 @@ class Parser:
         # оператор — это вложенный блок, присваивание или пустой оператор
         tok = self.current
         if tok.type_ == TokenType.BEGIN:
-            return self.complex_statement()
+            return self.complex_statement() # BEGIN <список операторов> END
         if tok.type_ == TokenType.ID:
-            return self.assignment()
-        return Empty(tok.line, tok.col)
+            return self.assignment() # присваивание
+        return Empty(tok.line, tok.col) # пустота 
 
     def assignment(self) -> Assign:
         # присваивание: <переменная> := <выражение>
@@ -104,7 +104,7 @@ class Parser:
         if tok.type_ == TokenType.NUMBER:
             self.advance()
             return Num(tok.line, tok.col, tok.value)
-        if tok.type_ == TokenType.LPAREN:
+        if tok.type_ == TokenType.LPAREN: 
             self.advance()
             node = self.expr()
             self.eat(TokenType.RPAREN, "expected ')'")
