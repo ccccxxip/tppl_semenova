@@ -11,5 +11,5 @@ pascal/interpreter/__pycache__
 pascal/.pytest_cache
 pascal/__pycache__
 pascal/tests/__pycache__
-pascal/LOGIC.md
 .DS_Store
+builder
