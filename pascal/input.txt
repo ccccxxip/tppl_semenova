@@ -1,1 +1,1 @@
-﻿BEGIN x := 42 END.
+﻿BEGIN x := 42 MOD 4; PRINT(x); END.

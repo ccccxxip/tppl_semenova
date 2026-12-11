@@ -19,6 +19,8 @@ SINGLE_TOKENS = {
 KEYWORDS = {
     "BEGIN": TokenType.BEGIN,
     "END": TokenType.END,
+    "MOD": TokenType.OPERATOR,
+    "PRINT": TokenType.PRINT,
 }
 
 
@@ -63,7 +65,8 @@ def tokenize(text: str) -> list[Token]:
             word = text[start:i] # вырезаем слово полностью
             # если в верхнем регистре это BEGIN/END, иначе ID
             type_ = KEYWORDS.get(word.upper(), TokenType.ID)
-            tokens.append(Token(type_, word, line, start_col))
+            value = word.upper() if type_ == TokenType.OPERATOR else word
+            tokens.append(Token(type_, value, line, start_col))
             continue
 
         # целое или вещественное (digit+ [ '.' digit+ ])

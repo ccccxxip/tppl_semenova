@@ -1,7 +1,7 @@
 """интерпретатор AST с поддержкой областей видимости"""
 
 from .errors import PascalError
-from .nodes import Assign, BinOp, Compound, Node, Num, UnaryOp, Var
+from .nodes import Assign, BinOp, Compound, Node, Num, UnaryOp, Var, Print
 
 
 class Interpreter:
@@ -26,6 +26,8 @@ class Interpreter:
             elif isinstance(stmt, Assign): # присваивание
                 value = self.eval_expr(stmt.expr) # сначала считаем выражение справа
                 self.assign_var(stmt.target.name, value) # потом записываем в переменную
+            elif isinstance(stmt, Print):
+                print(self.eval_expr(stmt.expr))
         
         self.scopes.pop() # при выходе из блока убираем его словарь из стека и возвращаем его
         return scope
@@ -63,6 +65,10 @@ class Interpreter:
                 return left - right
             if node.op == "*":
                 return left * right
+            if node.op in ("MOD") and right == 0:
+                raise PascalError("runtime", node.line, node.col, "division be zero")
+            if node.op in "MOD":
+                return left % right
             # деление '/' вещественное; перед делением проверяем ноль
             if right == 0:
                 raise PascalError("runtime", node.line, node.col, "division by zero")

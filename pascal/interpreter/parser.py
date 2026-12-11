@@ -1,7 +1,7 @@
 """синтаксический анализатор"""
 
 from .errors import PascalError
-from .nodes import Assign, BinOp, Compound, Empty, Node, Num, UnaryOp, Var
+from .nodes import Assign, BinOp, Compound, Empty, Node, Num, UnaryOp, Var, Print
 from .token import Token, TokenType
 
 
@@ -64,6 +64,8 @@ class Parser:
             return self.complex_statement() # BEGIN <список операторов> END
         if tok.type_ == TokenType.ID:
             return self.assignment() # присваивание
+        if tok.type_ == TokenType.PRINT:
+            return self.print()
         return Empty(tok.line, tok.col) # пустота 
 
     def assignment(self) -> Assign:
@@ -89,7 +91,7 @@ class Parser:
     def term(self) -> Node:
         # умножение и деление (считаются после скобок и унарных знаков)
         node = self.factor()
-        while self.current.type_ == TokenType.OPERATOR and self.current.value in ("*", "/"):
+        while self.current.type_ == TokenType.OPERATOR and self.current.value in ("*", "/", "MOD"):
             op_tok = self.current
             self.advance()
             node = BinOp(op_tok.line, op_tok.col, node, op_tok.value, self.factor())
@@ -114,3 +116,10 @@ class Parser:
         if tok.type_ == TokenType.EOF:
             raise PascalError("syntax", tok.line, tok.col, "unexpected end of file")
         raise PascalError("syntax", tok.line, tok.col, f"unexpected token {tok.value!r}")
+
+    def print(self):
+        tok = self.eat(TokenType.PRINT, "expected 'PRINT'")
+        self.eat(TokenType.LPAREN, "expected '('")
+        expr = self.expr()
+        self.eat(TokenType.RPAREN, "expected ')'")
+        return Print(tok.line,tok.col, expr)

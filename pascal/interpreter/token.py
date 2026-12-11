@@ -17,6 +17,7 @@ class TokenType(Enum):
     RPAREN = auto() # )
     DOT = auto() # . (конец программы)
     EOF = auto() # токен конца файла
+    PRINT =  auto() 
 
 
 class Token:

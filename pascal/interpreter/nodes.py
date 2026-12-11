@@ -65,3 +65,8 @@ class Compound(Node):
     def __init__(self, line: int, col: int, statements: list[Node]):
         super().__init__(line, col)
         self.statements = statements  # список операторов внутри блока BEGIN ... END
+
+class Print(Node):
+    def __init__(self, line: int, col: int, expr: Node):
+        super().__init__(line, col)
+        self.expr = expr
