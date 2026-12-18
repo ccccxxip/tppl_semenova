@@ -101,3 +101,8 @@ pytest tests/ -v
 ```bash
 pytest tests/ --cov=. --cov-report=term-missing -v
 ```
+
+Посмотреть порты подключенных устройств
+
+```bash
+ /bin/ls /dev/cu.*
