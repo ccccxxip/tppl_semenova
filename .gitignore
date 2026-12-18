@@ -14,3 +14,8 @@ pascal/tests/__pycache__
 .DS_Store
 builder
 pascal/1.md
+glow/interpreter/__pycache__
+glow/.pytest_cache
+glow/__pycache__
+glow/tests/__pycache__
+glow/.coverage
