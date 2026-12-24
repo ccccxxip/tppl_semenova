@@ -19,3 +19,7 @@ glow/.pytest_cache
 glow/__pycache__
 glow/tests/__pycache__
 glow/.coverage
+reliable_program/__pycache__
+reliable_program/.pytest_cache
+temp_pressure.csv
+accel.csv
