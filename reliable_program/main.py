@@ -108,6 +108,14 @@ def worker(hosts, preferred, port, packet_size, deadline, stop_event, queue, del
         finally:
             sock.close()  # обязательно закрываем сокет, чтобы не превысить лимит в 4 соединения на сервере
 
+# проверка физически допустимых значений (отсев аномалий вроде 999.99 и отрицательного давления -500)
+def is_valid_values(port, values):
+    if port == 5123:
+        _, temp, pressure = values
+        return math.isfinite(temp) and -100.0 <= temp <= 100.0 and 0 < pressure <= 2000
+    _, x, y, z = values
+    return all(-1000 <= v <= 1000 for v in (x, y, z))
+
 # менеджер одного сервера (одну такую функцию main() запускает для server1, и одновременно вторую — для server2)
 def collect_server(port, fmt, packet_size, filename, header, format_row, deadline, stop_event, stats, hosts=HOSTS):
     queue = Queue()  # общая потокобезопасная очередь: сюда 4 worker-а складывают пакеты
@@ -142,10 +150,10 @@ def collect_server(port, fmt, packet_size, filename, header, format_row, deadlin
 
             received += 1  # считаем каждый прочитанный пакет (вкл битые)
             if len(packet) == packet_size and sum(packet[:-1]) % 256 == packet[-1]:  # проверка размера и контрольной суммы
+                valid += 1  # пакет прошёл проверку целостности протокола (включая выбросы)
                 values = struct.unpack(fmt, packet[:-1])  # превращаем байты в числа (время и показания) кроме последнего - контроьльная сумма
-                if any(isinstance(v, float) and not math.isfinite(v) for v in values):  # отсеиваем NaN / inf
+                if not is_valid_values(port, values):  # отбрасываем аномалии (NaN/inf, 999.99, -500) перед сохранением в файл
                     continue
-                valid += 1  # пакет прошёл все проверки целостности
                 row = format_row(values)  # приводим строку к нужному виду для CSV
                 if row not in seen:  # если такой записи ещё не было
                     seen.add(row)  # запоминаем её
